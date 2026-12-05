@@ -1,8 +1,8 @@
 //
-//  Updater.swift — KeepMyMacHealthy
+//  Updater.swift — Zestclean
 //  "Check for Updates": downloads the newest GitHub release, verifies its Ed25519 signature,
 //  the bundle ID, version and code signature, then swaps the app and relaunches.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import AppKit
@@ -11,8 +11,8 @@ import CryptoKit
 @MainActor
 final class Updater {
     static let shared = Updater()
-    static let repo = "AbhiramUpadrashta/KeepMyMacHealthy"
-    static let asset = "KeepMyMacHealthy.zip"
+    static let repo = "AbhiramUpadrashta/Zestclean"
+    static let asset = "Zestclean.zip"
     static let publicKey = "d0PrSuEEHneIJF1PXDhvD5MtmZuHoGvvrAkoH6tQhbw="
     private let lastCheckKey = "lastUpdateCheck", pendingKey = "pendingUpdate"
     private var busy = false
@@ -41,16 +41,16 @@ final class Updater {
                 return
             }
             guard Self.isNewer(r.version, than: currentVersion) else {
-                if userInitiated { alert("You’re up to date", "KeepMyMacHealthy \(currentVersion) is the newest version.") }
+                if userInitiated { alert("You’re up to date", "Zestclean \(currentVersion) is the newest version.") }
                 return
             }
             let a = NSAlert()
-            a.messageText = "KeepMyMacHealthy \(r.version) is available"
+            a.messageText = "Zestclean \(r.version) is available"
             a.informativeText = "You have \(currentVersion). Update now? It takes a few seconds and keeps your settings.\n\n\(r.notes.prefix(600))"
             a.addButton(withTitle: "Update Now"); a.addButton(withTitle: "Later")
             NSApp.activate(ignoringOtherApps: true)
             guard a.runModal() == .alertFirstButtonReturn else { return }
-            do { try await install(r) } catch { alert("The update didn’t install", error.localizedDescription + "\n\nYou can download KeepMyMacHealthy from the website.") }
+            do { try await install(r) } catch { alert("The update didn’t install", error.localizedDescription + "\n\nYou can download Zestclean from the website.") }
         }
     }
 
@@ -107,9 +107,9 @@ final class Updater {
         // (App Translocation) or from the disk image, install into /Applications instead.
         var dest = Installer.originalURL(for: Bundle.main.bundleURL).path
         if dest.contains("/AppTranslocation/") || dest.hasPrefix("/Volumes/") || !dest.hasSuffix(".app") {
-            dest = "/Applications/KeepMyMacHealthy.app"
+            dest = "/Applications/Zestclean.app"
         }
-        let log = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/KeepMyMacHealthy-update.log").path
+        let log = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/Zestclean-update.log").path
         let script = """
         exec >>"$4" 2>&1
         echo "$(date) installing $2 -> $3"
@@ -121,7 +121,7 @@ final class Updater {
         if swap "$@"; then echo replaced
         else
           echo "needs admin"
-          /usr/bin/osascript -e 'on run argv' -e 'do shell script "/bin/rm -rf " & quoted form of ((item 2 of argv) & ".old") & "; /bin/mv " & quoted form of (item 2 of argv) & " " & quoted form of ((item 2 of argv) & ".old") & " 2>/dev/null; /usr/bin/ditto " & quoted form of (item 1 of argv) & " " & quoted form of (item 2 of argv) & " && /bin/rm -rf " & quoted form of ((item 2 of argv) & ".old") & " && /usr/sbin/chown -R " & (item 3 of argv) & " " & quoted form of (item 2 of argv) with prompt "KeepMyMacHealthy needs your password to finish updating." with administrator privileges' -e 'end run' "$2" "$3" "$(/usr/bin/id -u)"
+          /usr/bin/osascript -e 'on run argv' -e 'do shell script "/bin/rm -rf " & quoted form of ((item 2 of argv) & ".old") & "; /bin/mv " & quoted form of (item 2 of argv) & " " & quoted form of ((item 2 of argv) & ".old") & " 2>/dev/null; /usr/bin/ditto " & quoted form of (item 1 of argv) & " " & quoted form of (item 2 of argv) & " && /bin/rm -rf " & quoted form of ((item 2 of argv) & ".old") & " && /usr/sbin/chown -R " & (item 3 of argv) & " " & quoted form of (item 2 of argv) with prompt "Zestclean needs your password to finish updating." with administrator privileges' -e 'end run' "$2" "$3" "$(/usr/bin/id -u)"
         fi
         /usr/bin/xattr -dr com.apple.quarantine "$3" 2>/dev/null
         /usr/bin/open "$3"
@@ -142,7 +142,7 @@ final class Updater {
         guard let want = UserDefaults.standard.string(forKey: pendingKey) else { return }
         UserDefaults.standard.removeObject(forKey: pendingKey)
         if Self.isNewer(want, than: currentVersion) {
-            alert("KeepMyMacHealthy \(want) didn’t finish installing", "Please try Check for Updates again, or download it from the website and drag it into Applications. Details: ~/Library/Logs/KeepMyMacHealthy-update.log")
+            alert("Zestclean \(want) didn’t finish installing", "Please try Check for Updates again, or download it from the website and drag it into Applications. Details: ~/Library/Logs/Zestclean-update.log")
         }
     }
 

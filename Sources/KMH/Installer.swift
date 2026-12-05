@@ -1,8 +1,8 @@
 //
-//  Installer.swift — KeepMyMacHealthy
-//  On first launch from Downloads or the disk image, offers to move KeepMyMacHealthy into Applications,
+//  Installer.swift — Zestclean
+//  On first launch from Downloads or the disk image, offers to move Zestclean into Applications,
 //  removes the download quarantine flag, deletes the downloaded copy and relaunches.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import AppKit
@@ -19,8 +19,8 @@ enum Installer {
 
         NSApp.activate(ignoringOtherApps: true)
         let a = NSAlert()
-        a.messageText = "Move KeepMyMacHealthy to Applications?"
-        a.informativeText = "KeepMyMacHealthy works best from the Applications folder: it shows up in Launchpad and Spotlight, can start at login, and updates install smoothly."
+        a.messageText = "Move Zestclean to Applications?"
+        a.informativeText = "Zestclean works best from the Applications folder: it shows up in Launchpad and Spotlight, can start at login, and updates install smoothly."
         a.addButton(withTitle: "Move to Applications")
         a.addButton(withTitle: "Not Now")
         a.showsSuppressionButton = true
@@ -30,19 +30,19 @@ enum Installer {
         guard res == .alertFirstButtonReturn else { return false }
 
         let fm = FileManager.default
-        let dest = URL(fileURLWithPath: "/Applications/KeepMyMacHealthy.app")
+        let dest = URL(fileURLWithPath: "/Applications/Zestclean.app")
         do {
             if fm.fileExists(atPath: dest.path) { try fm.trashItem(at: dest, resultingItemURL: nil) }
             try fm.copyItem(at: source, to: dest)
         } catch {
             // /Applications isn't writable for this user: ask for the password once.
-            let script = "do shell script \"/bin/rm -rf \" & quoted form of \"\(dest.path)\" & \"; /usr/bin/ditto \" & quoted form of \"\(source.path)\" & \" \" & quoted form of \"\(dest.path)\" & \"; /usr/sbin/chown -R \(getuid()) \" & quoted form of \"\(dest.path)\" with prompt \"KeepMyMacHealthy needs your password to move itself to Applications.\" with administrator privileges"
+            let script = "do shell script \"/bin/rm -rf \" & quoted form of \"\(dest.path)\" & \"; /usr/bin/ditto \" & quoted form of \"\(source.path)\" & \" \" & quoted form of \"\(dest.path)\" & \"; /usr/sbin/chown -R \(getuid()) \" & quoted form of \"\(dest.path)\" with prompt \"Zestclean needs your password to move itself to Applications.\" with administrator privileges"
             var err: NSDictionary?
             NSAppleScript(source: script)?.executeAndReturnError(&err)
             guard err == nil, fm.fileExists(atPath: dest.path) else {
                 let f = NSAlert()
-                f.messageText = "Couldn’t move KeepMyMacHealthy"
-                f.informativeText = "Please drag KeepMyMacHealthy into your Applications folder in Finder."
+                f.messageText = "Couldn’t move Zestclean"
+                f.informativeText = "Please drag Zestclean into your Applications folder in Finder."
                 f.runModal()
                 return false
             }

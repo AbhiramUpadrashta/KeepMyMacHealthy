@@ -1,7 +1,7 @@
 //
-//  Core.swift — KeepMyMacHealthy
+//  Core.swift — Zestclean
 //  File-system helpers, scan result models and the shared look of the app.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -142,10 +142,10 @@ enum Phase: Equatable { case idle, scanning(String), results, working(String), d
 // MARK: - Look
 
 enum KM {
-    static let blue = Color(red: 0.49, green: 0.61, blue: 1)
-    static let pink = Color(red: 1, green: 0.56, blue: 0.69)
-    static let mint = Color(red: 0.49, green: 0.94, blue: 0.78)
-    static let amber = Color(red: 1, green: 0.74, blue: 0.36)
+    static let blue = Color(red: 0.12, green: 0.68, blue: 0.36)
+    static let pink = Color(red: 0.78, green: 0.96, blue: 0.2)
+    static let mint = Color(red: 0.24, green: 0.86, blue: 0.52)
+    static let amber = Color(red: 1, green: 0.88, blue: 0.3)
     static let red = Color(red: 1, green: 0.42, blue: 0.45)
     static let brand = LinearGradient(colors: [blue, pink, mint], startPoint: .topLeading, endPoint: .bottomTrailing)
 }
@@ -155,7 +155,7 @@ struct ModuleBackground: View {
     var tint: Color
     var body: some View {
         ZStack {
-            Color(red: 0.05, green: 0.05, blue: 0.09)
+            Color(red: 0.03, green: 0.07, blue: 0.04)
             RadialGradient(colors: [tint.opacity(0.35), .clear], center: .topTrailing, startRadius: 10, endRadius: 600)
             RadialGradient(colors: [KM.blue.opacity(0.18), .clear], center: .bottomLeading, startRadius: 10, endRadius: 520)
         }

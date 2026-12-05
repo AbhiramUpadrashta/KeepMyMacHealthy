@@ -1,7 +1,7 @@
 //
-//  Protection.swift — KeepMyMacHealthy
+//  Protection.swift — Zestclean
 //  Malware & adware check (launch agents, daemons, unsigned apps, known adware names) and privacy cleanup.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -119,7 +119,7 @@ enum Malware {
             let cmd = adminPaths.map { p in
                 (p.contains("/LaunchDaemons/") ? "launchctl bootout system '\(p)' 2>/dev/null; " : "") + "mv -f '\(p)' '\(trash)/' "
             }.joined(separator: "; ")
-            if Shell.admin(cmd, prompt: "KeepMyMacHealthy needs your password to remove protected items.") { n += adminPaths.count }
+            if Shell.admin(cmd, prompt: "Zestclean needs your password to remove protected items.") { n += adminPaths.count }
         }
         return n
     }

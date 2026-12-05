@@ -1,7 +1,7 @@
 //
-//  Cleanup.swift — KeepMyMacHealthy
+//  Cleanup.swift — Zestclean
 //  System junk: caches, logs, browser caches, developer junk, Mail attachments, broken preferences, Trash bins…
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI

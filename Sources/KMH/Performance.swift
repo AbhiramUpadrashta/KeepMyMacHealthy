@@ -1,7 +1,7 @@
 //
-//  Performance.swift — KeepMyMacHealthy
+//  Performance.swift — Zestclean
 //  Maintenance tasks, login items / background agents and heavy apps.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -93,7 +93,7 @@ final class PerformanceModel: ObservableObject {
         var ok = true
         if chosen.contains(where: { $0.id == "mail" }) { NSWorkspace.shared.runningApplications.first { $0.bundleIdentifier == "com.apple.mail" }?.terminate() }
         await Task.detached { for t in user { Shell.run(t.cmd) } }.value
-        if !admin.isEmpty { ok = await Task.detached { Shell.admin(admin, prompt: "KeepMyMacHealthy needs your password to run maintenance tasks.") }.value }
+        if !admin.isEmpty { ok = await Task.detached { Shell.admin(admin, prompt: "Zestclean needs your password to run maintenance tasks.") }.value }
         phase = .done(ok ? "\(chosen.count) task\(chosen.count == 1 ? "" : "s") finished. Your Mac should feel snappier." : "Cancelled — nothing that needs your password was run.")
     }
 
@@ -108,7 +108,7 @@ final class PerformanceModel: ObservableObject {
             let domain = a.url.path.contains("LaunchDaemons") ? "system" : "gui/\(getuid())"
             let cmd = on ? "launchctl enable \(domain)/\(a.label); launchctl bootstrap \(domain) '\(a.url.path)'"
                          : "launchctl bootout \(domain) '\(a.url.path)'; launchctl disable \(domain)/\(a.label)"
-            if Shell.admin(cmd, prompt: "KeepMyMacHealthy needs your password to change a system background item.") { agents[i].enabled = on }
+            if Shell.admin(cmd, prompt: "Zestclean needs your password to change a system background item.") { agents[i].enabled = on }
         }
     }
 
@@ -117,7 +117,7 @@ final class PerformanceModel: ObservableObject {
         if a.user { Shell.run("launchctl bootout gui/\(getuid()) '\(a.url.path)'"); FS.remove([a.url]) }
         else {
             let domain = a.url.path.contains("LaunchDaemons") ? "system" : "gui/\(getuid())"
-            _ = Shell.admin("launchctl bootout \(domain) '\(a.url.path)'; mv -f '\(a.url.path)' '\(FS.h(".Trash").path)/'", prompt: "KeepMyMacHealthy needs your password to remove a system background item.")
+            _ = Shell.admin("launchctl bootout \(domain) '\(a.url.path)'; mv -f '\(a.url.path)' '\(FS.h(".Trash").path)/'", prompt: "Zestclean needs your password to remove a system background item.")
         }
         agents.removeAll { $0.id == a.id }
     }

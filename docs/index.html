@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="canonical" href="https://bubbles.foo.ng/KeepMyMacHealthy/">
-<meta property="og:url" content="https://bubbles.foo.ng/KeepMyMacHealthy/">
+<link rel="canonical" href="https://bubbles.foo.ng/Zestclean/">
+<meta property="og:url" content="https://bubbles.foo.ng/Zestclean/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KeepMyMacHealthy — free Mac care by Bubbles Aro</title>
-<meta name="description" content="KeepMyMacHealthy is a free, open-source Mac care app: Smart Care, Cleanup, Protection, Performance, Uninstaller & Updater, My Clutter, Space Lens, Health Monitor and Shredder. By Bubbles Aro.">
-<link rel="icon" href="icon.svg">
+<title>Zestclean — free Mac care by Mr Zestaro & Co</title>
+<meta name="description" content="Zestclean is a free, open-source Mac care app: Smart Care, Cleanup, Protection, Performance, Uninstaller & Updater, My Clutter, Space Lens, Health Monitor and Shredder. By Mr Zestaro & Co.">
+<link rel="icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07070d;--card:#11111c;--line:#ffffff14;--t:#f4f4fb;--m:#a4a4bd;--b:#7C9CFF;--p:#FF8FB1;--g:#7CF0C8;--a:#FFBC5C;--r:#FF7F8C;--v:#B88CFF;--c:#66D1FF}
+:root{--bg:#060d08;--card:#0f1c13;--line:#ffffff14;--t:#f1ffe8;--m:#a4c2ac;--b:#1FAE5B;--p:#C6F432;--g:#3DDC84;--a:#FFE14D;--r:#FF7F8C;--v:#F5C400;--c:#9BE15D}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
 .grad{background:linear-gradient(90deg,var(--b),var(--p),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:#07070dcc;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:#060d08cc;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
 nav img{width:30px;height:30px}
 nav b{font-size:15px}
@@ -24,8 +24,8 @@ nav .sp{flex:1}
 nav a.l{color:var(--m);font-size:14px}
 nav a.l:hover{color:var(--t)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.25s}
-.btn.pri{background:linear-gradient(90deg,var(--b),var(--p));border:0;color:#0b0b14;box-shadow:0 10px 40px #ff8fb144}
-.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 50px #ff8fb166}
+.btn.pri{background:linear-gradient(90deg,var(--b),var(--p));border:0;color:#0b0b14;box-shadow:0 10px 40px #C6F43244}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 16px 50px #C6F43266}
 .btn:hover{border-color:#ffffff40}
 header{position:relative;padding:90px 0 40px;text-align:center}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;animation:float 12s ease-in-out infinite}
@@ -44,7 +44,7 @@ h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.03em;font-we
 .side .ic svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .side .sec{font-size:9.5px;letter-spacing:.08em;color:var(--m);margin:12px 8px 4px}
 .stage{position:relative;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.stage .bg{position:absolute;inset:0;background:radial-gradient(600px 400px at 100% 0,var(--tint,#ff8fb1)55,transparent 60%);opacity:.5;transition:background .6s}
+.stage .bg{position:absolute;inset:0;background:radial-gradient(600px 400px at 100% 0,var(--tint,#C6F432)55,transparent 60%);opacity:.5;transition:background .6s}
 .ring{position:relative;width:170px;height:170px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:40px;font-weight:800}
@@ -55,8 +55,8 @@ h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.03em;font-we
 .tile{background:#ffffff0d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;opacity:0;transform:translateY(10px);transition:.5s}
 .tile.show{opacity:1;transform:none}
 .tile b{display:block;font-size:20px}.tile span{font-size:11px;color:var(--m)}
-.go{position:relative;margin-top:20px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(var(--tint,#ff8fb1),#ffffff33);box-shadow:0 0 30px var(--tint,#ff8fb1)88;animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 50px var(--tint,#ff8fb1)}}
+.go{position:relative;margin-top:20px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(var(--tint,#C6F432),#ffffff33);box-shadow:0 0 30px var(--tint,#C6F432)88;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 50px var(--tint,#C6F432)}}
 section{padding:90px 0}
 .center{text-align:center}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p);font-weight:700;margin-bottom:10px}
@@ -80,7 +80,7 @@ h2{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.02em;line-height:1.1}
 .trust{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
 .trust div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:14px;color:var(--m)}
 .trust b{display:block;color:var(--t);font-size:15px;margin-bottom:4px}
-.dl{background:linear-gradient(135deg,#7c9cff22,#ff8fb122,#7cf0c822);border:1px solid var(--line);border-radius:28px;padding:56px 24px;text-align:center}
+.dl{background:linear-gradient(135deg,#1FAE5B22,#C6F43222,#3DDC8422);border:1px solid var(--line);border-radius:28px;padding:56px 24px;text-align:center}
 .faq{max-width:760px;margin:40px auto 0}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600}
@@ -92,23 +92,23 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><img src="icon.svg" alt=""><b>KeepMyMacHealthy</b><span class="sp"></span>
+<nav><div class="wrap"><img src="icon-512.png" alt=""><b>Zestclean</b><span class="sp"></span>
 <a class="l" href="#features">Features</a><a class="l" href="#lens">Space Lens</a><a class="l" href="#monitor">Monitor</a><a class="l" href="#faq">FAQ</a>
-<a class="btn pri" href="https://github.com/AbhiramUpadrashta/KeepMyMacHealthy/releases/latest/download/KeepMyMacHealthy.dmg">Download free</a></div></nav>
+<a class="btn pri" href="https://github.com/AbhiramUpadrashta/Zestclean/releases/latest/download/Zestclean.dmg">Download free</a></div></nav>
 
 <header><div class="wrap">
 <div class="orb" style="width:420px;height:420px;background:var(--b);left:-120px;top:-60px"></div>
 <div class="orb" style="width:380px;height:380px;background:var(--p);right:-100px;top:40px;animation-delay:-4s"></div>
-<div class="eyebrow">Free · Open source · By Bubbles Aro</div>
+<div class="eyebrow">Free · Open source · By Mr Zestaro & Co</div>
 <h1>Keep your Mac<br><span class="grad">clean, safe and fast.</span></h1>
 <p class="lead">One scan finds junk, adware, slowdowns, outdated apps and forgotten files. One click takes care of it. No subscription, no ads, no catch.</p>
-<div class="cta"><a class="btn pri" href="https://github.com/AbhiramUpadrashta/KeepMyMacHealthy/releases/latest/download/KeepMyMacHealthy.dmg">Download for macOS</a><a class="btn" href="#features">See what it does</a></div>
+<div class="cta"><a class="btn pri" href="https://github.com/AbhiramUpadrashta/Zestclean/releases/latest/download/Zestclean.dmg">Download for macOS</a><a class="btn" href="#features">See what it does</a></div>
 <p class="small">macOS 14 Sonoma or later · Apple silicon & Intel · moves itself to Applications</p>
 
 <div class="mock rv" id="mock">
  <div class="side" id="side"><div class="dots"><i></i><i></i><i></i></div></div>
  <div class="stage" id="stage"><div class="bg"></div>
-  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff14" stroke-width="7" fill="none"/><circle id="arc" cx="50" cy="50" r="44" stroke="url(#gg)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="276"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#7C9CFF"/><stop offset=".5" stop-color="#FF8FB1"/><stop offset="1" stop-color="#7CF0C8"/></linearGradient></defs></svg><div class="num"><div><span id="pct">0</span><small id="lbl">Scanning</small></div></div></div>
+  <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#ffffff14" stroke-width="7" fill="none"/><circle id="arc" cx="50" cy="50" r="44" stroke="url(#gg)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="276" stroke-dashoffset="276"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#1FAE5B"/><stop offset=".5" stop-color="#C6F432"/><stop offset="1" stop-color="#3DDC84"/></linearGradient></defs></svg><div class="num"><div><span id="pct">0</span><small id="lbl">Scanning</small></div></div></div>
   <h3 id="st">Smart Care</h3><p id="sp">Checking junk, threats, speed, apps and clutter…</p>
   <div class="tiles" id="tiles"></div>
   <div class="go" id="go">Run</div>
@@ -147,35 +147,35 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 <section><div class="wrap"><div class="dl rv">
 <h2>Give your Mac a <span class="grad">check-up.</span></h2>
 <p class="lead">Download, open, and it moves itself into Applications. Run Smart Care and you're done.</p>
-<div class="cta"><a class="btn pri" href="https://github.com/AbhiramUpadrashta/KeepMyMacHealthy/releases/latest/download/KeepMyMacHealthy.dmg">Download KeepMyMacHealthy</a><a class="btn" href="https://github.com/AbhiramUpadrashta/KeepMyMacHealthy/releases">All releases</a></div>
+<div class="cta"><a class="btn pri" href="https://github.com/AbhiramUpadrashta/Zestclean/releases/latest/download/Zestclean.dmg">Download Zestclean</a><a class="btn" href="https://github.com/AbhiramUpadrashta/Zestclean/releases">All releases</a></div>
 <p class="small">First launch: right-click the app → Open (it's free and not from the App Store).</p>
 </div></div></section>
 
 <section id="faq" style="padding-top:20px"><div class="wrap">
 <div class="center rv"><h2>Questions</h2></div>
 <div class="faq rv">
-<details><summary>Is it really free?</summary><p>Yes. No trial, no subscription, no ads. It's made by Bubbles Aro and released under the MIT License.</p></details>
-<details><summary>Is it safe to clean caches?</summary><p>Caches are temporary files apps recreate when needed. KeepMyMacHealthy skips caches macOS depends on, and everything goes to the Trash first.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. No trial, no subscription, no ads. It's made by Mr Zestaro & Co and released under the MIT License.</p></details>
+<details><summary>Is it safe to clean caches?</summary><p>Caches are temporary files apps recreate when needed. Zestclean skips caches macOS depends on, and everything goes to the Trash first.</p></details>
 <details><summary>Why does it ask for Full Disk Access?</summary><p>macOS protects Mail, Safari and some app data. With Full Disk Access the scan can see and clean those too. Without it, everything else still works.</p></details>
 <details><summary>Why does it ask for my password?</summary><p>Only for system maintenance like freeing RAM, reindexing Spotlight or removing system-wide adware. The prompt is macOS's own; the app never sees your password.</p></details>
 <details><summary>How do updates work?</summary><p>Settings → Check for Updates downloads the newest release, verifies its signature and installs it in place.</p></details>
 </div></div></section>
 
-<footer><div class="wrap"><span>© 2026 KeepMyMacHealthy · by <a href="https://bubbles.foo.ng/">Bubbles Aro</a></span><span style="flex:1"></span>
+<footer><div class="wrap"><span>© 2026 Zestclean · by <a href="https://bubbles.foo.ng/">Mr Zestaro & Co</a></span><span style="flex:1"></span>
 <a href="https://bubbles.foo.ng/projects.html">More apps</a><a href="mailto:abhi@bubbles.foo.ng">Support</a></div></footer>
 
 <script>
 const I={heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',apps:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',lens:'<circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/>',pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',cut:'<circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 8L20 18M8.5 16L20 6"/>'};
 const svg=(k)=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
 const M=[
-['Smart Care','heart','#FF8FB1','One scan checks everything, one click fixes the safe stuff, and a health score tells you how your Mac is doing.',['Junk, threats, speed, apps & clutter','Health score','Review any tile in detail'],'','Scanning','Checking junk, threats, speed, apps and clutter…'],
-['Cleanup','spark','#7CF0C8','Clear system and app caches, logs, browser caches, Xcode and developer junk, Mail attachments, broken preferences and Trash bins.',['User & system caches','Browser, developer & AI tool caches','Mail attachments, old installers, iOS backups'],'Care','Junk found','Caches, logs, Xcode junk, Mail attachments…'],
+['Smart Care','heart','#C6F432','One scan checks everything, one click fixes the safe stuff, and a health score tells you how your Mac is doing.',['Junk, threats, speed, apps & clutter','Health score','Review any tile in detail'],'','Scanning','Checking junk, threats, speed, apps and clutter…'],
+['Cleanup','spark','#3DDC84','Clear system and app caches, logs, browser caches, Xcode and developer junk, Mail attachments, broken preferences and Trash bins.',['User & system caches','Browser, developer & AI tool caches','Mail attachments, old installers, iOS backups'],'Care','Junk found','Caches, logs, Xcode junk, Mail attachments…'],
 ['Protection','shield','#FF7F8C','Find adware and suspicious background programs, check app signatures and wipe browsing history and cookies.',['Adware & malware check','Launch agents & daemons','Privacy cleanup for 5 browsers'],'Care','Threats','Checking launch agents, apps and signatures…'],
-['Performance','bolt','#FFBC5C','Run maintenance tasks, switch off background items you don\'t need and quit apps that hog your Mac.',['Free RAM, flush DNS, reindex Spotlight','Docker & Homebrew cleanup','Login & background items, heavy apps'],'Care','Tasks','Maintenance scripts, background items, heavy apps…'],
-['Applications','apps','#7C9CFF','Uninstall apps with every leftover file, clean up after apps you already deleted, reset apps and catch updates.',['Complete uninstaller','Updater for Sparkle & App Store apps','Leftovers & app reset'],'Files & Apps','Updates','Finding apps, leftovers and updates…'],
-['My Clutter','folder','#66D1FF','Spot huge and forgotten files, old project build folders, exact duplicates, similar photos and old downloads.',['Large & old files','node_modules, build output & virtualenvs','Duplicates & similar images'],'Files & Apps','Clutter','Large files, duplicates and similar photos…'],
-['Space Lens','lens','#B88CFF','A live map of your storage. Click to dive in, trash big folders right from the map.',['Interactive sunburst','Home or whole disk','Trash from the map'],'Files & Apps','Mapping','Measuring folders…'],
-['Health Monitor','pulse','#7CF0C8','Live CPU, memory, storage, battery health and network, plus a menu bar monitor and low-disk alerts.',['Menu bar monitor','Battery health & cycles','Low-disk alerts'],'Tools','Live','CPU, memory, storage, battery and network…'],
+['Performance','bolt','#FFE14D','Run maintenance tasks, switch off background items you don\'t need and quit apps that hog your Mac.',['Free RAM, flush DNS, reindex Spotlight','Docker & Homebrew cleanup','Login & background items, heavy apps'],'Care','Tasks','Maintenance scripts, background items, heavy apps…'],
+['Applications','apps','#1FAE5B','Uninstall apps with every leftover file, clean up after apps you already deleted, reset apps and catch updates.',['Complete uninstaller','Updater for Sparkle & App Store apps','Leftovers & app reset'],'Files & Apps','Updates','Finding apps, leftovers and updates…'],
+['My Clutter','folder','#9BE15D','Spot huge and forgotten files, old project build folders, exact duplicates, similar photos and old downloads.',['Large & old files','node_modules, build output & virtualenvs','Duplicates & similar images'],'Files & Apps','Clutter','Large files, duplicates and similar photos…'],
+['Space Lens','lens','#F5C400','A live map of your storage. Click to dive in, trash big folders right from the map.',['Interactive sunburst','Home or whole disk','Trash from the map'],'Files & Apps','Mapping','Measuring folders…'],
+['Health Monitor','pulse','#3DDC84','Live CPU, memory, storage, battery health and network, plus a menu bar monitor and low-disk alerts.',['Menu bar monitor','Battery health & cycles','Low-disk alerts'],'Tools','Live','CPU, memory, storage, battery and network…'],
 ['Shredder','cut','#FF9966','Drop sensitive files to overwrite and delete them so they can\'t be recovered.',['Drag & drop','Overwrite before delete','Files & folders'],'Tools','Shred','Drop files to erase them for good…'],
 ];
 // sidebar
@@ -196,15 +196,15 @@ function show(i){cur=i;document.querySelectorAll('.side .it').forEach(e=>e.class
 side.addEventListener('click',e=>{const it=e.target.closest('.it');if(it){show(+it.dataset.i);clearInterval(auto)}});
 show(0);let auto=setInterval(()=>show((cur+1)%M.length),5200);
 // space lens sunburst
-const L=document.getElementById('lensSvg'),cols=['#7C9CFF','#FF8FB1','#7CF0C8','#FFBC5C','#B88CFF','#66D1FF','#FF7F8C'];
+const L=document.getElementById('lensSvg'),cols=['#1FAE5B','#C6F432','#3DDC84','#FFE14D','#F5C400','#9BE15D','#FF7F8C'];
 const parts=[['Movies',34],['Developer',22],['Photos',16],['Downloads',11],['Music',8],['Documents',6],['Other',3]];
 function arcP(a0,a1,r0,r1){const p=(a,r)=>[210+r*Math.cos(a),210+r*Math.sin(a)];const l=a1-a0>Math.PI?1:0;const[x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return`M${x0},${y0}A${r1},${r1} 0 ${l} 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${l} 0 ${x3},${y3}Z`}
 let a=-Math.PI/2,h='';parts.forEach((p,i)=>{const s=p[1]/100*2*Math.PI;h+=`<path d="${arcP(a,a+s-0.01,95,195)}" fill="${cols[i]}" opacity=".85"><title>${p[0]}</title></path>`;
  let b=a;for(let k=0;k<3;k++){const ss=s*[0.5,0.3,0.2][k];h+=`<path d="${arcP(b,b+ss-0.008,60,92)}" fill="${cols[i]}" opacity="${.35+k*.12}"/>`;b+=ss}a+=s});
-L.innerHTML=h+'<text x="210" y="205" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">412 GB</text><text x="210" y="228" text-anchor="middle" fill="#a4a4bd" font-size="12">Macintosh HD</text>';
+L.innerHTML=h+'<text x="210" y="205" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">412 GB</text><text x="210" y="228" text-anchor="middle" fill="#a4c2ac" font-size="12">Macintosh HD</text>';
 // monitor
-const mon=document.getElementById('mon');const R=[['CPU','#7C9CFF'],['Memory','#FF8FB1'],['Storage','#FFBC5C'],['Battery','#7CF0C8']];
-mon.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="icon.svg" width="26"><b style="font-size:14px">KeepMyMacHealthy</b><span style="flex:1"></span><b style="color:#7CF0C8">92</b></div>'+R.map((r,i)=>`<div class="row"><span style="width:62px">${r[0]}</span><span class="bar"><i id="b${i}" style="background:${r[1]}"></i></span><span class="v" id="v${i}"></span></div>`).join('')+'<div class="row" style="color:#a4a4bd">↓ <span id="dn">2.1 MB/s</span> &nbsp; ↑ <span id="upl">340 KB/s</span></div>';
+const mon=document.getElementById('mon');const R=[['CPU','#1FAE5B'],['Memory','#C6F432'],['Storage','#FFE14D'],['Battery','#3DDC84']];
+mon.innerHTML='<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="icon-512.png" width="26"><b style="font-size:14px">Zestclean</b><span style="flex:1"></span><b style="color:#3DDC84">92</b></div>'+R.map((r,i)=>`<div class="row"><span style="width:62px">${r[0]}</span><span class="bar"><i id="b${i}" style="background:${r[1]}"></i></span><span class="v" id="v${i}"></span></div>`).join('')+'<div class="row" style="color:#a4c2ac">↓ <span id="dn">2.1 MB/s</span> &nbsp; ↑ <span id="upl">340 KB/s</span></div>';
 function tick(){const v=[20+Math.random()*40,55+Math.random()*15,71,86];const lab=[Math.round(v[0])+'%',(v[1]*.16).toFixed(1)+' GB','118 GB free','86%'];
  v.forEach((x,i)=>{document.getElementById('b'+i).style.width=x+'%';document.getElementById('v'+i).textContent=lab[i]});
  document.getElementById('dn').textContent=(Math.random()*4+.5).toFixed(1)+' MB/s';document.getElementById('upl').textContent=Math.round(Math.random()*500+80)+' KB/s'}

@@ -1,7 +1,7 @@
 //
-//  Clutter.swift — KeepMyMacHealthy
+//  Clutter.swift — Zestclean
 //  Large & old files, duplicates, similar images and an old Downloads sweep. Plus the Shredder.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI

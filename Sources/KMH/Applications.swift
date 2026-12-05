@@ -1,7 +1,7 @@
 //
-//  Applications.swift — KeepMyMacHealthy
+//  Applications.swift — Zestclean
 //  Uninstaller with leftovers, orphaned files from deleted apps, app reset and an updater for Sparkle / App Store apps.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -154,7 +154,7 @@ final class AppsModel: ObservableObject {
         var failed: [String] = []
         for a in chosen {
             if !FS.remove([a.url]).failed.isEmpty {
-                if !Shell.admin("mv -f '\(a.url.path)' '\(FS.h(".Trash").path)/'", prompt: "KeepMyMacHealthy needs your password to remove \(a.name).") { failed.append(a.name) }
+                if !Shell.admin("mv -f '\(a.url.path)' '\(FS.h(".Trash").path)/'", prompt: "Zestclean needs your password to remove \(a.name).") { failed.append(a.name) }
             }
         }
         FS.remove(left)

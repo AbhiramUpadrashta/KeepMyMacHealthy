@@ -1,7 +1,7 @@
 //
-//  SpaceLens.swift — KeepMyMacHealthy
+//  SpaceLens.swift — Zestclean
 //  A sunburst map of what fills your disk. Click a slice to dive in.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI

@@ -1,7 +1,7 @@
 //
-//  Monitor.swift — KeepMyMacHealthy
+//  Monitor.swift — Zestclean
 //  Live health: CPU, memory, disk, battery health and network, in the window and the menu bar.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -96,7 +96,7 @@ final class Health: ObservableObject {
         // alerts
         if UserDefaults.standard.bool(forKey: "alerts"), diskFree < 10 << 30, !warnedDisk {
             warnedDisk = true
-            notify("Your startup disk is almost full", "Only \(FS.fmt(diskFree)) left. Open KeepMyMacHealthy to free up space.")
+            notify("Your startup disk is almost full", "Only \(FS.fmt(diskFree)) left. Open Zestclean to free up space.")
         }
         if diskFree > 15 << 30 { warnedDisk = false }
     }
@@ -210,7 +210,7 @@ struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 24, height: 24)
-                Text("KeepMyMacHealthy").font(.system(size: 13, weight: .bold))
+                Text("Zestclean").font(.system(size: 13, weight: .bold))
                 Spacer()
                 Text("\(h.score)").font(.system(size: 13, weight: .bold)).foregroundStyle(h.score > 75 ? KM.mint : h.score > 50 ? KM.amber : KM.red)
                     .help("Health score")
@@ -223,7 +223,7 @@ struct MenuBarView: View {
                 .font(.system(size: 12))
             Divider()
             HStack {
-                Button("Free up RAM") { _ = Shell.admin("/usr/sbin/purge", prompt: "KeepMyMacHealthy needs your password to free up memory.") }
+                Button("Free up RAM") { _ = Shell.admin("/usr/sbin/purge", prompt: "Zestclean needs your password to free up memory.") }
                 Spacer()
                 Button("Open App") { AppDelegate.showMain() }.keyboardShortcut(.defaultAction)
             }

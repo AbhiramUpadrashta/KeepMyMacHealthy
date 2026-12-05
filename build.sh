@@ -1,15 +1,15 @@
 #!/bin/bash
-# Builds KeepMyMacHealthy.app (universal) with the Swift command line tools — no Xcode project needed.
+# Builds Zestclean.app (universal) with the Swift command line tools — no Xcode project needed.
 set -euo pipefail
 cd "$(dirname "$0")"
-APP="build/KeepMyMacHealthy.app"
+APP="build/Zestclean.app"
 rm -rf build && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 FW="-framework AppKit -framework SwiftUI -framework IOKit -framework ServiceManagement -framework CryptoKit -framework Security -framework UserNotifications -framework CoreServices -framework ImageIO"
 for arch in arm64 x86_64; do
-  swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos14.0" -module-name KeepMyMacHealthy \
+  swiftc -O -swift-version 5 -parse-as-library -target "$arch-apple-macos14.0" -module-name Zestclean \
     Sources/KMH/*.swift $FW -o "build/KMH-$arch"
 done
-lipo -create build/KMH-arm64 build/KMH-x86_64 -output "$APP/Contents/MacOS/KeepMyMacHealthy"
+lipo -create build/KMH-arm64 build/KMH-x86_64 -output "$APP/Contents/MacOS/Zestclean"
 cp Resources/Info.plist "$APP/Contents/"
 ICON=build/AppIcon.iconset; mkdir -p "$ICON"
 for s in 16 32 128 256 512; do

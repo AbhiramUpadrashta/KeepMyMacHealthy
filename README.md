@@ -1,8 +1,8 @@
-# KeepMyMacHealthy
+# Zestclean
 
-Free, open-source Mac care by **Bubbles Aro**: one-click Smart Care, Cleanup, Protection, Performance, an app Uninstaller & Updater, My Clutter (large files, duplicates, similar photos), Space Lens, a live Health Monitor in the menu bar and a file Shredder.
+Free, open-source Mac care by **Mr Zestaro & Co**: one-click Smart Care, Cleanup, Protection, Performance, an app Uninstaller & Updater, My Clutter (large files, duplicates, similar photos), Space Lens, a live Health Monitor in the menu bar and a file Shredder.
 
-**Download:** https://bubbles.foo.ng/KeepMyMacHealthy/ · [Releases](https://github.com/AbhiramUpadrashta/KeepMyMacHealthy/releases)
+**Download:** https://bubbles.foo.ng/Zestclean/ · [Releases](https://github.com/AbhiramUpadrashta/Zestclean/releases)
 
 - Everything it removes goes to the Trash first (except Trash contents and the Shredder), so you can undo.
 - Asks for your password only for system maintenance tasks, through macOS's own prompt.

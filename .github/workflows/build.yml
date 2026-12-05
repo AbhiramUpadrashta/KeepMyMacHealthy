@@ -1,4 +1,4 @@
-name: Build & Release KeepMyMacHealthy
+name: Build & Release Zestclean
 on:
   push:
     branches: [main]
@@ -18,9 +18,10 @@ jobs:
           bash build.sh 2>&1 | tee build.log || { (grep -E "error:" build.log | grep -v "^ *|" | sed 's#.*/Sources/KMH/##' | sort -u | head -45; tail -8 build.log) | while IFS= read -r l; do echo "::error::$l"; done; exit 1; }
       - name: Package
         run: |
-          cd build && ditto -c -k --sequesterRsrc --keepParent "KeepMyMacHealthy.app" KeepMyMacHealthy.zip
-          hdiutil create -volname "KeepMyMacHealthy" -srcfolder "KeepMyMacHealthy.app" -ov -format UDZO KeepMyMacHealthy.dmg >/dev/null
-          shasum -a 256 KeepMyMacHealthy.zip > KeepMyMacHealthy.zip.sha256
+          cd build && ditto -c -k --sequesterRsrc --keepParent "Zestclean.app" Zestclean.zip
+          hdiutil create -volname "Zestclean" -srcfolder "Zestclean.app" -ov -format UDZO Zestclean.dmg >/dev/null
+          shasum -a 256 Zestclean.zip > Zestclean.zip.sha256
+          cp Zestclean.zip KeepMyMacHealthy.zip   # KeepMyMacHealthy 1.x updaters look for this name
       - name: Should release?
         id: rel
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -37,17 +38,18 @@ jobs:
           import base64, os
           from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
           k = Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["KEY"]))
-          d = open("build/KeepMyMacHealthy.zip", "rb").read()
-          open("build/KeepMyMacHealthy.zip.sig", "w").write(base64.b64encode(k.sign(d)).decode() + "\n")
+          d = open("build/Zestclean.zip", "rb").read()
+          sig = base64.b64encode(k.sign(d)).decode() + "\n"
+          open("build/Zestclean.zip.sig", "w").write(sig); open("build/KeepMyMacHealthy.zip.sig", "w").write(sig)
           PY
       - name: Publish release
         if: steps.rel.outputs.go == 'true'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           V=${{ steps.rel.outputs.version }}
-          gh release create "v$V" build/KeepMyMacHealthy.zip build/KeepMyMacHealthy.zip.sig build/KeepMyMacHealthy.zip.sha256 build/KeepMyMacHealthy.dmg \
-            --title "KeepMyMacHealthy $V" --latest --notes "KeepMyMacHealthy $V — keep your Mac clean, safe and fast — free. By Bubbles Aro.
+          gh release create "v$V" build/Zestclean.zip build/Zestclean.zip.sig build/Zestclean.zip.sha256 build/Zestclean.dmg build/KeepMyMacHealthy.zip build/KeepMyMacHealthy.zip.sig \
+            --title "Zestclean $V" --latest --notes "Zestclean $V — keep your Mac clean, safe and fast — free. By Mr Zestaro & Co.
 
-          **Install:** download KeepMyMacHealthy.dmg, open it and it moves itself to Applications (or drag it there), then right-click → Open the first time.
+          **Install:** download Zestclean.dmg, open it and it moves itself to Applications (or drag it there), then right-click → Open the first time.
 
-          Website: https://bubbles.foo.ng/KeepMyMacHealthy/"
+          Website: https://bubbles.foo.ng/Zestclean/"

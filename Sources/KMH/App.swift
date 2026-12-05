@@ -1,7 +1,7 @@
 //
-//  App.swift — KeepMyMacHealthy
+//  App.swift — Zestclean
 //  Main window with sidebar, menu bar monitor, settings and about.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
@@ -30,11 +30,11 @@ enum Module: String, CaseIterable, Identifiable {
         switch self {
         case .smartCare: return KM.pink
         case .cleanup: return KM.mint
-        case .protection: return Color(red: 1, green: 0.5, blue: 0.55)
+        case .protection: return Color(red: 1, green: 0.62, blue: 0.3)
         case .performance: return KM.amber
         case .applications: return KM.blue
-        case .clutter: return Color(red: 0.4, green: 0.82, blue: 1)
-        case .lens: return Color(red: 0.72, green: 0.55, blue: 1)
+        case .clutter: return Color(red: 0.6, green: 0.9, blue: 0.36)
+        case .lens: return Color(red: 0.98, green: 0.84, blue: 0.24)
         case .health: return KM.mint
         case .shredder: return Color(red: 1, green: 0.6, blue: 0.4)
         case .settings: return .gray
@@ -86,8 +86,8 @@ struct MainView: View {
             HStack(spacing: 8) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("KeepMyMacHealthy").font(.system(size: 13, weight: .bold))
-                    Text("by Bubbles Aro").font(.system(size: 10)).foregroundStyle(.secondary)
+                    Text("Zestclean").font(.system(size: 13, weight: .bold))
+                    Text("by Mr Zestaro & Co").font(.system(size: 10)).foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, 14).padding(.top, 34).padding(.bottom, 14)
@@ -103,7 +103,7 @@ struct MainView: View {
             item(.settings).padding(.bottom, 12)
         }
         .frame(width: 210)
-        .background(Color(red: 0.07, green: 0.07, blue: 0.12).opacity(0.96))
+        .background(Color(red: 0.05, green: 0.09, blue: 0.06).opacity(0.96))
     }
 
     private func item(_ m: Module) -> some View {
@@ -152,7 +152,7 @@ struct SettingsView: View {
                     Spacer()
                     Button("Open Settings") { FS.openFullDiskAccess() }
                 }
-                Text("Needed to clean Mail, Safari and some app data. Add KeepMyMacHealthy in System Settings → Privacy & Security → Full Disk Access.").font(.caption).foregroundStyle(.secondary)
+                Text("Needed to clean Mail, Safari and some app data. Add Zestclean in System Settings → Privacy & Security → Full Disk Access.").font(.caption).foregroundStyle(.secondary)
             }
             Section("Updates") {
                 Toggle("Check for updates automatically", isOn: $autoUpdate)
@@ -162,15 +162,15 @@ struct SettingsView: View {
                 HStack(spacing: 12) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 48, height: 48)
                     VStack(alignment: .leading) {
-                        Text("KeepMyMacHealthy").font(.headline)
-                        Text("Free and open source, by Bubbles Aro.").font(.caption).foregroundStyle(.secondary)
+                        Text("Zestclean").font(.headline)
+                        Text("Free and open source, by Mr Zestaro & Co.").font(.caption).foregroundStyle(.secondary)
                     }
                 }
                 HStack {
-                    Link("Website", destination: URL(string: "https://bubbles.foo.ng/KeepMyMacHealthy/")!)
+                    Link("Website", destination: URL(string: "https://bubbles.foo.ng/Zestclean/")!)
                     Link("Support", destination: URL(string: "mailto:abhi@bubbles.foo.ng")!)
                     Spacer()
-                    Button("Quit KeepMyMacHealthy") { NSApp.terminate(nil) }
+                    Button("Quit Zestclean") { NSApp.terminate(nil) }
                 }
             }
         }
@@ -229,7 +229,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func setMenuBar(_ on: Bool) {
         if on, status == nil {
             let s = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            s.button?.image = NSImage(systemSymbolName: "heart.text.square", accessibilityDescription: "KeepMyMacHealthy")
+            s.button?.image = NSImage(systemSymbolName: "heart.text.square", accessibilityDescription: "Zestclean")
             s.button?.target = self; s.button?.action = #selector(togglePopover)
             popover.behavior = .transient
             popover.contentViewController = NSHostingController(rootView: MenuBarView().preferredColorScheme(.dark))
@@ -246,11 +246,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let main = NSMenu()
         let appItem = NSMenuItem(); main.addItem(appItem)
         let m = NSMenu()
-        m.addItem(withTitle: "About KeepMyMacHealthy", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        m.addItem(withTitle: "About Zestclean", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         m.addItem(withTitle: "Check for Updates…", action: #selector(checkUpdates), keyEquivalent: "").target = self
         m.addItem(.separator())
-        m.addItem(withTitle: "Hide KeepMyMacHealthy", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        m.addItem(withTitle: "Quit KeepMyMacHealthy", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        m.addItem(withTitle: "Hide Zestclean", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        m.addItem(withTitle: "Quit Zestclean", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = m
         let editItem = NSMenuItem(); main.addItem(editItem)
         let e = NSMenu(title: "Edit")

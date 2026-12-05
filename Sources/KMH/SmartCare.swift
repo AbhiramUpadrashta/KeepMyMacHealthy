@@ -1,7 +1,7 @@
 //
-//  SmartCare.swift — KeepMyMacHealthy
+//  SmartCare.swift — Zestclean
 //  One scan that checks everything, then one click to take care of it.
-//  Copyright © 2026 Abhiram Upadrashta (Bubbles Aro). MIT License.
+//  Copyright © 2026 Abhiram Upadrashta (Mr Zestaro & Co). MIT License.
 //
 
 import SwiftUI
