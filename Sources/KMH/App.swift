@@ -198,6 +198,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        if SelfRename.fixName("Zestclean") { return }
         UserDefaults.standard.register(defaults: ["menuBar": true, "alerts": true, "autoUpdate": true])
         NSApp.setActivationPolicy(.regular)
         Installer.moveToApplicationsIfNeeded()
