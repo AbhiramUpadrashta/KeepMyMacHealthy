@@ -167,8 +167,8 @@ struct SettingsView: View {
                     }
                 }
                 HStack {
-                    Link("Website", destination: URL(string: "https://bubbles.foo.ng/Zestclean/")!)
-                    Link("Support", destination: URL(string: "mailto:abhi@bubbles.foo.ng")!)
+                    Link("Website", destination: URL(string: "https://zestaro.foo.ng/Zestclean/")!)
+                    Link("Support", destination: URL(string: "mailto:abhi@zestaro.foo.ng")!)
                     Spacer()
                     Button("Quit Zestclean") { NSApp.terminate(nil) }
                 }
