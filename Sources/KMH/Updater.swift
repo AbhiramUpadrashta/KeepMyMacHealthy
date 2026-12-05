@@ -54,10 +54,25 @@ final class Updater {
         }
     }
 
+    /// GitHub's API allows only 60 calls an hour per internet connection. When it says no (403/429/5xx),
+    /// read the newest version from the normal releases page instead, which has no such limit.
+    private func latestFromWeb() async throws -> Release {
+        var req = URLRequest(url: URL(string: "https://github.com/\(Self.repo)/releases/latest")!)
+        req.httpMethod = "HEAD"
+        req.cachePolicy = .reloadIgnoringLocalCacheData
+        let (_, resp) = try await URLSession.shared.data(for: req)
+        guard let final = resp.url, final.path.contains("/releases/tag/") else { throw URLError(.badServerResponse) }
+        let tag = final.lastPathComponent
+        let base = "https://github.com/\(Self.repo)/releases/download/\(tag)/"
+        guard let zip = URL(string: base + Self.asset), let sig = URL(string: base + Self.asset + ".sig") else { throw URLError(.badURL) }
+        return Release(version: tag.hasPrefix("v") ? String(tag.dropFirst()) : tag, notes: "", zip: zip, sig: sig)
+    }
+
     private func latest() async throws -> Release {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(Self.repo)/releases/latest")!)
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        let (d, _) = try await URLSession.shared.data(for: req)
+        let (d, resp) = try await URLSession.shared.data(for: req)
+        if (resp as? HTTPURLResponse)?.statusCode != 200 { return try await latestFromWeb() }
         guard let j = try JSONSerialization.jsonObject(with: d) as? [String: Any], let tag = j["tag_name"] as? String else { throw URLError(.badServerResponse) }
         let assets = j["assets"] as? [[String: Any]] ?? []
         func url(_ n: String) -> URL? {
