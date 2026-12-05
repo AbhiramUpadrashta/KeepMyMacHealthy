@@ -13,7 +13,7 @@
     <key>LSMinimumSystemVersion</key>         <string>14.0</string>
     <key>LSApplicationCategoryType</key>      <string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key>        <true/>
-    <key>NSHumanReadableCopyright</key>       <string>© 2026 Abhiram Upadrashta · Mr Zestaro & Co · MIT License</string>
+    <key>NSHumanReadableCopyright</key>       <string>© 2026 Abhiram Upadrashta · Mr Zestaro &amp; Co · MIT License</string>
     <key>NSAppleEventsUsageDescription</key>  <string>Zestclean asks macOS for your password to run maintenance tasks that need it.</string>
 </dict>
 </plist>
